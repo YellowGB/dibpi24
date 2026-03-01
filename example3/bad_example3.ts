@@ -1,4 +1,4 @@
-function f(w: number, d: number, z: number): number {
+function calc(w: number, d: number, z: number): number {
     let b = 0;
     if (z === 1) {
         b = 5.0;
@@ -24,6 +24,6 @@ function f(w: number, d: number, z: number): number {
     return Math.round(m * 100) / 100;
 }
 
-console.log(f(75, 500, 2));
-console.log(f(120, 1500, 1));
-console.log(f(30, 200, 3));
+console.log(calc(75, 500, 2));
+console.log(calc(120, 1500, 1));
+console.log(calc(30, 200, 3));

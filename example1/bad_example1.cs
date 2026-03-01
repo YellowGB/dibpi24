@@ -2,22 +2,15 @@ using System;
 
 class Program
 {
-    static double[] Calc(double a, double b, double c)
+    static string Battle()
     {
-        double r = b / 12 / 100;
-        double n = c * 12;
-        double x = Math.Pow(1 + r, n);
-        double res = a * (r * x) / (x - 1);
-        double t = res * n;
-        double d = t - a;
-        return new double[] { res, t, d };
+        return ((Func<int, int, string>)((a, b) => (a == b ? "Draw" : (a > b ? "Player 1 wins" : "Player 2 wins")) + ": " + (a <= 10 ? a.ToString() : (a == 11 ? "Jack" : (a == 12 ? "Queen" : (a == 13 ? "King" : "Ace")))) + " vs " + (b <= 10 ? b.ToString() : (b == 11 ? "Jack" : (b == 12 ? "Queen" : (b == 13 ? "King" : "Ace"))))))(new Random().Next(2, 15), new Random().Next(2, 15));
     }
 
     static void Main()
     {
-        double[] vals = Calc(200000, 3.5, 25);
-        Console.WriteLine(vals[0]);
-        Console.WriteLine(vals[1]);
-        Console.WriteLine(vals[2]);
+        Console.WriteLine(Battle());
+        Console.WriteLine(Battle());
+        Console.WriteLine(Battle());
     }
 }

@@ -1,17 +1,10 @@
 <?php
 
-function calc($a, $b, $c)
+function battle()
 {
-    $r = $b / 12 / 100;
-    $n = $c * 12;
-    $x = pow(1 + $r, $n);
-    $res = $a * ($r * $x) / ($x - 1);
-    $t = $res * $n;
-    $d = $t - $a;
-    return [$res, $t, $d];
+    return (($a = rand(2, 14)) == ($b = rand(2, 14)) ? "Draw" : ($a > $b ? "Player 1 wins" : "Player 2 wins")) . ": " . ($a <= 10 ? $a : ($a == 11 ? "Jack" : ($a == 12 ? "Queen" : ($a == 13 ? "King" : "Ace")))) . " vs " . ($b <= 10 ? $b : ($b == 11 ? "Jack" : ($b == 12 ? "Queen" : ($b == 13 ? "King" : "Ace"))));
 }
 
-$vals = calc(200000, 3.5, 25);
-echo $vals[0] . "\n";
-echo $vals[1] . "\n";
-echo $vals[2] . "\n";
+echo battle() . "\n";
+echo battle() . "\n";
+echo battle() . "\n";

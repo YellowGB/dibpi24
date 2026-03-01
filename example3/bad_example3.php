@@ -1,6 +1,6 @@
 <?php
 
-function f($w, $d, $z)
+function calc($w, $d, $z)
 {
     $b = 0;
     if ($z == 1) {
@@ -27,6 +27,6 @@ function f($w, $d, $z)
     return round($m, 2);
 }
 
-echo f(75, 500, 2) . "\n";
-echo f(120, 1500, 1) . "\n";
-echo f(30, 200, 3) . "\n";
+echo calc(75, 500, 2) . "\n";
+echo calc(120, 1500, 1) . "\n";
+echo calc(30, 200, 3) . "\n";

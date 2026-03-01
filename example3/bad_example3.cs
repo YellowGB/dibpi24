@@ -2,7 +2,7 @@ using System;
 
 class Program
 {
-    static double F(double w, double d, int z)
+    static double Calc(double w, double d, int z)
     {
         double b = 0;
         if (z == 1)
@@ -27,8 +27,8 @@ class Program
 
     static void Main()
     {
-        Console.WriteLine(F(75, 500, 2));
-        Console.WriteLine(F(120, 1500, 1));
-        Console.WriteLine(F(30, 200, 3));
+        Console.WriteLine(Calc(75, 500, 2));
+        Console.WriteLine(Calc(120, 1500, 1));
+        Console.WriteLine(Calc(30, 200, 3));
     }
 }
