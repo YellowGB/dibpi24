@@ -1,27 +1,27 @@
-function calc(w: number, d: number, z: number): number {
-    let b = 0;
-    if (z === 1) {
-        b = 5.0;
-    } else if (z === 2) {
-        b = 8.5;
-    } else if (z === 3) {
-        b = 12.0;
+function calc(weight: number, distance: number, zone: number): number {
+    let rate = 0;
+    if (zone === 1) {
+        rate = 5.0;
+    } else if (zone === 2) {
+        rate = 8.5;
+    } else if (zone === 3) {
+        rate = 12.0;
     }
-    let v = w * 0.5;
-    if (w > 50) {
-        v += (w - 50) * 0.25;
+    let base = weight * 0.5;
+    if (weight > 50) {
+        base += (weight - 50) * 0.25;
     }
-    const k = d * 0.01 * b;
-    let m = v + k;
-    if (w > 100) {
-        m *= 1.15;
+    const distCost = distance * 0.01 * rate;
+    let total = base + distCost;
+    if (weight > 100) {
+        total *= 1.15;
     }
-    if (d > 1000) {
-        m *= 0.95;
+    if (distance > 1000) {
+        total *= 0.95;
     }
-    const tx = m * 0.2;
-    m += tx;
-    return Math.round(m * 100) / 100;
+    const tax = total * 0.2;
+    total += tax;
+    return Math.round(total * 100) / 100;
 }
 
 console.log(calc(75, 500, 2));
